@@ -20,7 +20,7 @@
     data-url="{{ route('auth.google') }}"
     class="btn btn-outline-dark w-100">
 
-    <strong>G</strong>
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" class="me-2">
     Lanjutkan dengan Google
 </button>
 

@@ -7,3 +7,562 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* =========================================
+   TASKMATE - GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --tm-primary: #4f46e5;
+    --tm-primary-dark: #4338ca;
+    --tm-primary-light: #eef2ff;
+    --tm-secondary: #7c3aed;
+    --tm-bg: #f6f7fb;
+    --tm-surface: #ffffff;
+    --tm-text: #1e293b;
+    --tm-muted: #64748b;
+    --tm-border: #e2e8f0;
+    --tm-radius: 16px;
+    --tm-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/* =========================================
+   BASE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+    background: var(--tm-bg);
+    color: var(--tm-text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+main {
+    min-height: calc(100vh - 70px);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #172033;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+p {
+    color: var(--tm-muted);
+}
+
+a {
+    color: var(--tm-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--tm-primary-dark);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background: linear-gradient(
+        110deg,
+        #4338ca 0%,
+        #4f46e5 55%,
+        #6366f1 100%
+    ) !important;
+    min-height: 72px;
+    padding: 12px 0;
+    box-shadow: 0 4px 18px rgba(79, 70, 229, 0.18);
+}
+
+.navbar .container {
+    gap: 20px;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.navbar-nav {
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 500;
+    padding: 9px 15px !important;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.navbar form {
+    margin: 0;
+}
+
+.navbar .btn-link {
+    text-decoration: none;
+}
+
+/* =========================================
+   CONTAINER & PAGE SPACING
+========================================= */
+
+.container {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+main > .container {
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+main .container[style*="max-width"] {
+    margin-top: 36px;
+    margin-bottom: 48px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 18px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--tm-primary);
+    border-color: var(--tm-primary);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--tm-primary-dark);
+    border-color: var(--tm-primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+    color: #475569;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+.btn-outline-secondary:hover {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.btn-outline-dark {
+    border-color: var(--tm-border);
+    background: #ffffff;
+}
+
+.btn-outline-dark:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.btn-danger {
+    background: #ef4444;
+    border-color: #ef4444;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: var(--tm-radius);
+    box-shadow: var(--tm-shadow);
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--tm-border);
+    padding: 18px 24px;
+    color: var(--tm-text);
+}
+
+.card-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--tm-border);
+}
+
+.card.border-primary {
+    border: 1px solid #c7d2fe !important;
+    background: linear-gradient(145deg, #ffffff, #f5f3ff);
+}
+
+.card .display-6 {
+    color: var(--tm-primary);
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+main .container > .d-flex h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main .container > .row.g-3 .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .container > .row.g-3 .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.list-group-item {
+    border-color: var(--tm-border);
+    padding: 20px 24px;
+    background: #ffffff;
+}
+
+.list-group-item a {
+    color: var(--tm-text);
+}
+
+.list-group-item a:hover {
+    color: var(--tm-primary);
+}
+
+.badge {
+    font-weight: 600;
+    border-radius: 7px;
+    padding: 7px 10px;
+}
+
+/* =========================================
+   FORMS & INPUTS
+========================================= */
+
+.form-label {
+    color: #334155;
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--tm-text);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--tm-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.form-check-input {
+    border-color: #cbd5e1;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--tm-primary);
+    border-color: var(--tm-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--tm-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.form-text {
+    color: var(--tm-muted);
+}
+
+/* =========================================
+   AUTH PAGES: LOGIN & REGISTER
+========================================= */
+
+body:has(form[action*="login"]),
+body:has(form[action*="register"]) {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.09),
+            transparent 35%
+        ),
+        var(--tm-bg);
+}
+
+body:has(form[action*="login"]) main .container,
+body:has(form[action*="register"]) main .container {
+    max-width: 480px !important;
+    background: #ffffff;
+    border: 1px solid var(--tm-border);
+    border-radius: 22px;
+    padding: 36px !important;
+    box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+
+body:has(form[action*="login"]) h1,
+body:has(form[action*="register"]) h1 {
+    font-size: 1.8rem;
+    margin-bottom: 28px !important;
+}
+
+body:has(form[action*="login"]) .btn,
+body:has(form[action*="register"]) .btn {
+    min-height: 48px;
+}
+
+body:has(form[action*="login"]) .text-center,
+body:has(form[action*="register"]) .text-center {
+    color: var(--tm-muted);
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table {
+    color: var(--tm-text);
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--tm-border);
+    padding: 15px 18px;
+}
+
+.table tbody td {
+    padding: 16px 18px;
+    vertical-align: middle;
+    border-color: var(--tm-border);
+}
+
+.table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.alert {
+    border: 0;
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.alert-success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.alert-danger {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+/* =========================================
+   TASK DETAIL
+========================================= */
+
+dl.row dt {
+    color: #64748b;
+    font-weight: 600;
+}
+
+dl.row dd {
+    color: var(--tm-text);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+    gap: 5px;
+}
+
+.page-link {
+    border: 1px solid var(--tm-border);
+    border-radius: 8px !important;
+    color: var(--tm-primary);
+    padding: 8px 13px;
+}
+
+.page-item.active .page-link {
+    background: var(--tm-primary);
+    border-color: var(--tm-primary);
+}
+
+.page-link:hover {
+    background: var(--tm-primary-light);
+    color: var(--tm-primary-dark);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main > .container {
+        padding-top: 24px;
+        padding-bottom: 32px;
+    }
+
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .navbar .nav-link {
+        padding: 8px 10px !important;
+        font-size: 0.9rem;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .card-header {
+        padding: 16px 18px;
+    }
+
+    .list-group-item {
+        padding: 18px;
+    }
+
+    body:has(form[action*="login"]) main .container,
+    body:has(form[action*="register"]) main .container {
+        padding: 24px !important;
+        margin-top: 24px;
+    }
+
+    .btn {
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .display-6 {
+        font-size: 1.8rem;
+    }
+
+    .table-responsive {
+        border-radius: 12px;
+    }
+}
+
+#login-google img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+#login-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: 500;
+}
