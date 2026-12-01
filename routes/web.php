@@ -1,26 +1,23 @@
-
 <?php
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FirebaseAuthController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\FirebaseAuthController;
 
-// Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman utama: langsung ke halaman login
+Route::redirect('/', '/login');
 
 // Route untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-    Route::post('/auth/firebase/google', [
-    FirebaseAuthController::class,
-    'login'
-])->middleware('throttle:10,1')->name('auth.google');
+
+    Route::post('/auth/firebase/google', [FirebaseAuthController::class, 'login'])
+        ->middleware('throttle:10,1')
+        ->name('auth.google');
 
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
@@ -42,15 +39,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // CRUD tugas
-    Route::resource('tugas', TugasController::class);
-});
-
-// Route untuk pengguna yang sudah login
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
     // Modul 4: Route khusus ubah status cepat
+    // (diletakkan sebelum resource supaya tidak bentrok)
     Route::patch('/tugas/{tuga}/status', [TugasController::class, 'ubahStatus'])
         ->name('tugas.ubah-status');
+
+    // CRUD tugas
+    Route::resource('tugas', TugasController::class);
 });
