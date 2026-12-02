@@ -61,10 +61,13 @@ class TugasController extends Controller
             'prioritas_tinggi' => $query->orderByRaw(
                 "CASE prioritas WHEN 'tinggi' THEN 1 WHEN 'sedang' THEN 2 ELSE 3 END"
             ),
+            // Diurutkan lewat subquery (bukan join) supaya kolom user_id tidak ambigu.
             'mata_kuliah' => $query
-                ->join('mata_kuliahs', 'mata_kuliahs.id', '=', 'tugas.mata_kuliah_id')
-                ->orderBy('mata_kuliahs.nama')
-                ->select('tugas.*'),
+                ->orderBy(
+                    MataKuliah::select('nama')
+                        ->whereColumn('mata_kuliahs.id', 'tugas.mata_kuliah_id')
+                )
+                ->orderBy('tenggat'),
             'judul' => $query->orderBy('judul'),
             default => $query->orderBy('tenggat'),
         };
